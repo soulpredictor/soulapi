@@ -1,9 +1,12 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, RefreshCcw, Shield, Ticket, UserCircle, Crown, Activity, CalendarDays, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, RefreshCcw, Shield, Ticket, Crown, Activity, CalendarDays, Spade } from "lucide-react";
 import { SoulAIFooter, SoulAINavbar } from "@/components/soulai/SoulAIChrome";
+import { WinterBackdrop } from "@/components/soulai/WinterTheme";
+import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
+import soulaiSantaLogo from "@/assets/soulai-logo-santa.png";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "boneyard-js/react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -72,9 +75,9 @@ function toUsername(user: SoulUser | undefined, session: SoulSession) {
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-5">
-      <div className="text-xs uppercase tracking-widest text-muted-foreground">{label}</div>
-      <div className="mt-2 text-2xl font-semibold text-gradient">{value}</div>
+    <div className="rounded-2xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+      <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">{label}</div>
+      <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-gradient">{value}</div>
     </div>
   );
 }
@@ -202,271 +205,298 @@ function PanelPage() {
 
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
+      <WinterBackdrop />
       <SoulAINavbar mode="page" />
-      <main className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 grain">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
-        <div className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 size-[900px] rounded-[50%] bg-[radial-gradient(circle,rgba(216,255,69,0.12),transparent_60%)] blur-3xl" />
-        <div className="pointer-events-none absolute top-44 -left-44 size-[520px] rounded-[50%] bg-[radial-gradient(circle,rgba(120,120,255,0.10),transparent_60%)] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-44 -right-36 size-[640px] rounded-[50%] bg-[radial-gradient(circle,rgba(216,255,69,0.10),transparent_60%)] blur-3xl" />
-
+      <main className="relative z-10 overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
         <Skeleton name="panel-dashboard" loading={!hydrated || loginQuery.isLoading || loginQuery.isFetching}>
-        <Container className="relative max-w-[1560px] 2xl:max-w-[1720px] lg:px-12 2xl:px-16">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/50 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--glow)]" />
-                User Panel
+          <Container className="relative">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-gradient-to-r from-rose-950/35 via-[#0b0d13] to-rose-950/20 px-4 py-2.5">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">
+                <span className="rounded-md bg-rose-500/20 border border-rose-500/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200">
+                  Xmas Sale
+                </span>
+                <span>
+                  Up to <strong className="text-white">35% OFF</strong> Diamond &amp; Obsidian upgrades — Diamond ₹349 / 12.99€
+                </span>
               </div>
-              <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
-                Dashboard <span className="text-gradient">overview</span>
-              </h1>
-              <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed">
-                Session, plan info, usage stats, and support tickets.
-              </p>
+              <Link
+                to="/stake-tools"
+                className="text-xs font-semibold text-rose-300 underline underline-offset-4 hover:text-white"
+              >
+                Upgrade Plan →
+              </Link>
             </div>
-            <div className="flex flex-col sm:flex-row items-stretch gap-2">
-              <a
-                href="https://t.me/oglibe"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm font-semibold hover:border-white/20 transition-all active:scale-[0.98]"
-              >
-                Support <ArrowUpRight className="size-4" />
-              </a>
-              <button
-                onClick={refresh}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm font-semibold hover:border-white/20 transition-all active:scale-[0.98]"
-              >
-                <RefreshCcw className="size-4" />
-                Refresh
-              </button>
-              <button
-                onClick={logout}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground hover:shadow-[0_0_30px_var(--glow)] transition-all active:scale-[0.98]"
-              >
-                Logout <ArrowRight className="size-4" />
-              </button>
-            </div>
-          </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="rounded-3xl border border-white/10 bg-gradient-to-br from-surface/40 to-background/40 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col sm:flex-row gap-8 items-center sm:items-start group"
-            >
-              {/* Subtle background glow effect */}
-              <div className="absolute -top-24 -right-24 size-48 rounded-full bg-accent/10 blur-[80px] pointer-events-none group-hover:bg-accent/20 transition-colors duration-700" />
-              <div className="absolute -bottom-24 -left-24 size-48 rounded-full bg-purple-500/10 blur-[80px] pointer-events-none group-hover:bg-purple-500/20 transition-colors duration-700" />
-
-              <div style={{ borderRadius: "50%", overflow: "hidden", clipPath: "circle(50%)" }} className="relative shrink-0 size-24 sm:size-28 border border-white/10 shadow-[0_0_20px_var(--glow)] shadow-accent/10 flex items-center justify-center">
-                <img src="/favicon.ico" alt="Avatar" style={{ borderRadius: "50%", display: "block" }} className="w-full h-full object-cover" />
-              </div>
-
-              <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left w-full min-w-0 z-10">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-2.5 py-1 mb-4 shadow-sm backdrop-blur-md shrink-0">
-                  <span className="relative flex size-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                    <span className="relative inline-flex rounded-full size-2 bg-accent"></span>
-                  </span>
-                  <span className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">Account</span>
-                </div>
-                
-                <h2 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-sm truncate w-full">
-                  Greeting, {username?.split('@')[0] ?? "User"}!
-                </h2>
-                <p className="text-sm text-muted-foreground/80 mt-1.5 font-medium truncate w-full">
-                  {session.email ?? "No email provided"}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
+                  Stake <span className="text-gradient">Dashboard</span>
+                </h1>
+                <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+                  Launch predictors, manage your active plan, and open support tickets.
                 </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://t.me/oglibe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-[#0b0d13]/85 px-4 py-2 text-xs sm:text-sm font-semibold hover:border-white/25 transition-all"
+                >
+                  Support <ArrowUpRight className="size-3.5" />
+                </a>
+                <button
+                  onClick={refresh}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-[#0b0d13]/85 px-4 py-2 text-xs sm:text-sm font-semibold hover:border-white/25 transition-all"
+                >
+                  <RefreshCcw className="size-3.5" />
+                  Refresh
+                </button>
+                <button
+                  onClick={logout}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-rose-500 hover:shadow-[0_0_24px_var(--glow)] transition-all"
+                >
+                  Logout <ArrowRight className="size-3.5" />
+                </button>
+              </div>
+            </div>
 
-                <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3 w-full">
+            {/* Redesigned Top Workspace: Account Summary + 1-Click Quick-Launch Predictors */}
+            <div className="mt-6 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="rounded-xl border border-white/10 bg-[#090b10]/90 backdrop-blur-2xl p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] relative overflow-hidden flex flex-col justify-between gap-5"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="relative shrink-0 size-16 sm:size-20 rounded-xl border border-white/12 bg-[#050608] flex items-center justify-center overflow-hidden p-1.5 shadow-[0_0_20px_rgba(225,29,72,0.18)]">
+                    <img src={soulaiSantaLogo} alt="SoulAI Avatar" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.05] border border-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                        <span className="size-1.5 rounded-full bg-rose-400" />
+                        Account
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        Sync: {statsQuery.isFetching || assetsQuery.isFetching ? "Updating…" : "Ready"}
+                      </span>
+                    </div>
+                    <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-white truncate">
+                      Welcome, {username?.split("@")[0] ?? "User"}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 truncate">{session.email ?? "No email provided"}</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2.5">
                   {(() => {
                     const planActive = toBooleanish((user as any)?.plan_active);
                     const planName = (user as any)?.subscription_plan_name ?? (user as any)?.subscription_plan ?? "None";
                     const expires = formatMaybeDate((user as any)?.plan_expires_at) ?? "Never";
-
                     return (
                       <>
-                        <div className="rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] px-4 py-3 flex flex-col justify-center relative overflow-hidden group/card transition-all duration-300 hover:border-white/10 hover:-translate-y-0.5">
-                          <div className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/10 to-accent/0 translate-x-[-100%] group-hover/card:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
-                          <div className="flex items-center gap-1.5 mb-1.5 relative z-10">
-                            <Crown className="size-3.5 text-accent" />
-                            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Plan</span>
+                        <div className="rounded-xl border border-white/[0.08] bg-[#050608]/80 px-3.5 py-2.5">
+                          <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                            <Crown className="size-3 text-rose-400" /> Plan
                           </div>
-                          <span className="text-sm sm:text-base font-bold text-white capitalize break-words relative z-10 drop-shadow-sm">{planName}</span>
+                          <div className="mt-1 text-sm sm:text-base font-bold text-white capitalize truncate">{planName}</div>
                         </div>
-                        
-                        <div className="rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] px-4 py-3 flex flex-col justify-center relative overflow-hidden group/card transition-all duration-300 hover:border-white/10 hover:-translate-y-0.5">
-                          <div className="absolute inset-0 bg-gradient-to-r from-purple-500/0 via-purple-500/10 to-purple-500/0 translate-x-[-100%] group-hover/card:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
-                          <div className="flex items-center gap-1.5 mb-1.5 relative z-10">
-                            <Activity className="size-3.5 text-purple-400" />
-                            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Status</span>
+                        <div className="rounded-xl border border-white/[0.08] bg-[#050608]/80 px-3.5 py-2.5">
+                          <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                            <Activity className="size-3 text-sky-300" /> Status
                           </div>
-                          <div className="relative z-10">
+                          <div className="mt-1">
                             <span
                               className={cn(
-                                "inline-flex items-center rounded-lg px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase border transition-colors",
-                                planActive ? "bg-accent/10 border-accent/30 text-accent shadow-[0_0_10px_rgba(216,255,69,0.15)]" : "bg-red-500/10 border-red-500/30 text-red-300"
+                                "inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border",
+                                planActive ? "bg-rose-500/15 border-rose-500/35 text-rose-300" : "bg-red-500/10 border-red-500/30 text-red-300"
                               )}
                             >
                               {planActive ? "Active" : "Inactive"}
                             </span>
                           </div>
                         </div>
-
-                        <div className="col-span-2 md:col-span-1 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] px-4 py-3 flex flex-col justify-center relative overflow-hidden group/card transition-all duration-300 hover:border-white/10 hover:-translate-y-0.5">
-                          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-blue-500/10 to-blue-500/0 translate-x-[-100%] group-hover/card:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
-                          <div className="flex items-center gap-1.5 mb-1.5 relative z-10">
-                            <CalendarDays className="size-3.5 text-blue-400" />
-                            <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Expires</span>
+                        <div className="rounded-xl border border-white/[0.08] bg-[#050608]/80 px-3.5 py-2.5">
+                          <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                            <CalendarDays className="size-3 text-amber-300" /> Expires
                           </div>
-                          <span className="text-sm font-semibold text-white break-words relative z-10">{expires}</span>
+                          <div className="mt-1 text-xs sm:text-sm font-semibold text-white truncate">{expires}</div>
                         </div>
                       </>
                     );
                   })()}
                 </div>
 
-              {(loginQuery.isLoading || loginQuery.isFetching) && (
-                <div className="mt-5 text-xs text-muted-foreground">Validating session…</div>
-              )}
-              {loginQuery.data?.status !== "success" && (
-                <div className="mt-5 text-xs text-red-200">Session error: {loginQuery.data?.message ?? "Invalid session"}</div>
-              )}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-6 sm:p-8 shadow-elegant"
-            >
-              <div className="flex items-center gap-2 text-sm font-semibold">
-                <Shield className="size-4 text-accent" />
-                Quick status
-              </div>
-              <div className="mt-5 space-y-3">
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
-                  <div className="text-sm font-semibold">Stats</div>
-                  <div className="text-xs text-muted-foreground">
-                    {statsQuery.isFetching ? "Refreshing" : statsQuery.data?.status === "success" ? "Ready" : "Unavailable"}
-                  </div>
-                </div>
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
-                  <div className="text-sm font-semibold">Assets</div>
-                  <div className="text-xs text-muted-foreground">
-                    {assetsQuery.isFetching ? "Refreshing" : assetsQuery.data?.status === "success" ? "Ready" : "Unavailable"}
-                  </div>
-                </div>
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
-                  <div className="text-sm font-semibold">Tickets</div>
-                  <div className="text-xs text-muted-foreground">
-                    {ticketsQuery.isFetching ? "Refreshing" : ticketsQuery.data?.status === "success" ? "Ready" : "Unavailable"}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-border bg-surface/30 backdrop-blur-xl p-4 sm:p-6">
-            <Tabs defaultValue="overview">
-              <TabsList className="bg-background/40">
-                <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="tickets">Tickets</TabsTrigger>
-                <TabsTrigger value="access">Access</TabsTrigger>
-                <TabsTrigger value="assets">Assets</TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="overview" className="mt-6">
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <StatCard label="Mines predictions" value={(stats as any)?.mines_predictions_count ?? 0} />
-                  <StatCard label="Crash predictions" value={(stats as any)?.crash_predictions_count ?? 0} />
-                  <StatCard label="Blackjack predictions" value={(stats as any)?.blackjack_predictions_count ?? 0} />
-                  <StatCard label="Script usage" value={(stats as any)?.script_usage_count ?? 0} />
-                  <StatCard label="Telegram premium" value={(stats as any)?.telegram_premium_count ?? 0} />
-                  <StatCard label="Login Count" value={(stats as any)?.fake_mines_login_count ?? 0} />
-                </div>
-              </TabsContent>
-
-              <TabsContent value="tickets" className="mt-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-2 text-sm font-semibold">
-                    <Ticket className="size-4 text-accent" />
-                    Support tickets
-                  </div>
-                  <TicketComposer
-                    busy={createTicketMutation.isPending}
-                    onSubmit={(subject, message) => createTicketMutation.mutate({ subject, message })}
-                  />
-                </div>
-
-                <div className="mt-6 grid gap-4">
-                  {tickets.length === 0 ? (
-                    <div className="rounded-2xl border border-border bg-background/30 p-6 text-sm text-muted-foreground">
-                      No tickets yet.
-                    </div>
-                  ) : (
-                    tickets.map((t: SoulTicket, idx: number) => (
-                      <TicketRow
-                        key={(t.ticket_id ?? t.id ?? idx) as any}
-                        ticket={t}
-                        busy={replyTicketMutation.isPending}
-                        onReply={(ticketId, msg) => replyTicketMutation.mutate({ ticketId, message: msg })}
-                      />
-                    ))
-                  )}
-                </div>
-
-                {(createTicketMutation.isError || replyTicketMutation.isError) && (
-                  <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-                    {(createTicketMutation.error as any)?.message ?? (replyTicketMutation.error as any)?.message ?? "Request failed"}
-                  </div>
+                {loginQuery.data?.status !== "success" && !(loginQuery.isLoading || loginQuery.isFetching) && (
+                  <div className="text-xs text-red-200">Session error: {loginQuery.data?.message ?? "Invalid session"}</div>
                 )}
-              </TabsContent>
+              </motion.div>
 
-              <TabsContent value="access" className="mt-6">
-                <div className="rounded-2xl border border-border bg-background/30 p-6">
-                  <div className="text-sm font-semibold">Request predictor access</div>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Send a request to enable a predictor on your account.
-                  </p>
-                  <PredictorAccessForm
-                    busy={predictorAccessMutation.isPending}
-                    onSubmit={(predictor_type, request_message) =>
-                      predictorAccessMutation.mutate({ predictor_type, request_message })
+              {/* Direct 1-Click Quick-Launch Predictors */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 }}
+                className="rounded-xl border border-white/10 bg-[#090b10]/90 backdrop-blur-2xl p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-white">
+                    <Shield className="size-4 text-rose-400" />
+                    Quick Launch
+                  </div>
+                  <span className="text-[11px] text-slate-400">Your Predictors</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {(
+                    [
+                      { id: "mines", title: "Mines", image: STAKE_ORIGINALS_MEDIA.mines, requiresPlan: true },
+                      { id: "crash", title: "Crash", image: STAKE_ORIGINALS_MEDIA.crash, requiresPlan: false },
+                      { id: "blackjack", title: "Blackjack", image: STAKE_ORIGINALS_MEDIA.blackjack, requiresPlan: true },
+                      { id: "moles", title: "Moles", image: STAKE_ORIGINALS_MEDIA.moles, requiresPlan: false },
+                    ] as const
+                  ).map((mod) => {
+                    const userPlanActive = toBooleanish((user as any)?.plan_active);
+                    const isApprovedActive = (user as any)?.status === "approved" && !!(user as any)?.active;
+                    const enabled = (user as any)?.[`${mod.id}_access_enabled`] === true;
+                    const canOpen = !!(user && enabled && (mod.requiresPlan ? userPlanActive : userPlanActive || isApprovedActive));
+                    return (
+                      <button
+                        key={mod.id}
+                        type="button"
+                        onClick={() => {
+                          if (canOpen) {
+                            window.location.href = `/${mod.id}`;
+                          } else if (!enabled) {
+                            predictorAccessMutation.mutate({
+                              predictor_type: mod.id,
+                              request_message: `Requested ${mod.id} module access via dashboard quick launch.`,
+                            });
+                          }
+                        }}
+                        className={cn(
+                          "group flex items-center gap-3 rounded-xl border p-2.5 text-left transition-all",
+                          canOpen
+                            ? "border-white/12 bg-[#050608]/90 hover:border-rose-500/50 hover:bg-[#11141e]"
+                            : "border-white/[0.06] bg-[#050608]/50 hover:border-white/15"
+                        )}
+                      >
+                        <img
+                          src={mod.image}
+                          alt={mod.title}
+                          className="w-10 aspect-[3/4] shrink-0 rounded-lg object-cover ring-1 ring-white/10"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-bold text-white truncate">{mod.title}</div>
+                          <div className={cn("text-[10px] font-semibold uppercase tracking-wider mt-0.5", canOpen ? "text-rose-300" : "text-slate-400")}>
+                            {canOpen ? "Open →" : enabled ? "Plan Needed" : "Request"}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-white/[0.08] bg-[#090b10]/85 backdrop-blur-xl p-4 sm:p-6">
+              <Tabs defaultValue="overview">
+                <TabsList className="bg-background/40">
+                  <TabsTrigger value="overview">Overview</TabsTrigger>
+                  <TabsTrigger value="tickets">Tickets</TabsTrigger>
+                  <TabsTrigger value="access">Access</TabsTrigger>
+                  <TabsTrigger value="assets">Assets</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="overview" className="mt-6">
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <StatCard label="Mines predictions" value={(stats as any)?.mines_predictions_count ?? 0} />
+                    <StatCard label="Crash predictions" value={(stats as any)?.crash_predictions_count ?? 0} />
+                    <StatCard label="Blackjack predictions" value={(stats as any)?.blackjack_predictions_count ?? 0} />
+                    <StatCard label="Script usage" value={(stats as any)?.script_usage_count ?? 0} />
+                    <StatCard label="Telegram premium" value={(stats as any)?.telegram_premium_count ?? 0} />
+                    <StatCard label="Login Count" value={(stats as any)?.fake_mines_login_count ?? 0} />
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="tickets" className="mt-6">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-2 text-sm font-semibold">
+                      <Ticket className="size-4 text-accent" />
+                      Support tickets
+                    </div>
+                    <TicketComposer
+                      busy={createTicketMutation.isPending}
+                      onSubmit={(subject, message) => createTicketMutation.mutate({ subject, message })}
+                    />
+                  </div>
+
+                  <div className="mt-6 grid gap-4">
+                    {tickets.length === 0 ? (
+                      <div className="rounded-2xl border border-border bg-background/30 p-6 text-sm text-muted-foreground">
+                        No tickets yet.
+                      </div>
+                    ) : (
+                      tickets.map((t: SoulTicket, idx: number) => (
+                        <TicketRow
+                          key={(t.ticket_id ?? t.id ?? idx) as any}
+                          ticket={t}
+                          busy={replyTicketMutation.isPending}
+                          onReply={(ticketId, msg) => replyTicketMutation.mutate({ ticketId, message: msg })}
+                        />
+                      ))
+                    )}
+                  </div>
+
+                  {(createTicketMutation.isError || replyTicketMutation.isError) && (
+                    <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                      {(createTicketMutation.error as any)?.message ?? (replyTicketMutation.error as any)?.message ?? "Request failed"}
+                    </div>
+                  )}
+                </TabsContent>
+
+                <TabsContent value="access" className="mt-6">
+                  <div className="rounded-2xl border border-border bg-background/30 p-6">
+                    <div className="text-sm font-semibold">Request predictor access</div>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Send a request to enable a predictor on your account.
+                    </p>
+                    <PredictorAccessForm
+                      busy={predictorAccessMutation.isPending}
+                      onSubmit={(predictor_type, request_message) =>
+                        predictorAccessMutation.mutate({ predictor_type, request_message })
+                      }
+                    />
+                    {predictorAccessMutation.data?.status === "success" && (
+                      <div className="mt-5 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">
+                        Request sent.
+                      </div>
+                    )}
+                    {predictorAccessMutation.isError && (
+                      <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                        {(predictorAccessMutation.error as any)?.message ?? "Request failed"}
+                      </div>
+                    )}
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="assets" className="mt-6">
+                  <PredictorAssets
+                    user={user}
+                    assets={assetsQuery.data?.assets ?? undefined}
+                    requestAccess={(type) =>
+                      predictorAccessMutation.mutate({
+                        predictor_type: type,
+                        request_message: `Requested ${type} module access via user panel.`,
+                      })
                     }
                   />
-                  {predictorAccessMutation.data?.status === "success" && (
-                    <div className="mt-5 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">
-                      Request sent.
-                    </div>
-                  )}
-                  {predictorAccessMutation.isError && (
-                    <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-                      {(predictorAccessMutation.error as any)?.message ?? "Request failed"}
-                    </div>
-                  )}
-                </div>
-              </TabsContent>
-
-              <TabsContent value="assets" className="mt-6">
-                <PredictorAssets
-                  user={user}
-                  assets={assetsQuery.data?.assets ?? undefined}
-                  requestAccess={(type) =>
-                    predictorAccessMutation.mutate({
-                      predictor_type: type,
-                      request_message: `Requested ${type} module access via user panel.`,
-                    })
-                  }
-                />
-              </TabsContent>
-            </Tabs>
-          </div>
-        </Container>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </Container>
         </Skeleton>
       </main>
       <SoulAIFooter />
@@ -632,7 +662,7 @@ function TicketThreadDialog({
                     <div className={cn("whitespace-pre-wrap break-words leading-relaxed", isUser && "font-medium")}>
                       {text}
                     </div>
-                    <div className={cn("mt-2 text-[10px] font-mono text-right", isUser ? "text-black/60" : "text-muted-foreground")}>
+                    <div className={cn("mt-2 text-[10px] font-mono text-right", isUser ? "text-white/75" : "text-muted-foreground")}>
                       {formatTicketTime(createdAt)}
                     </div>
                   </div>
@@ -710,43 +740,43 @@ function PredictorAssets({
     canOpen: boolean;
     lastUsedAt?: unknown;
   }> = [
-    {
-      id: "mines",
-      title: "Mines",
-      subtitle: "Predictor module",
-      accessEnabled: (user as any)?.mines_access_enabled === true,
-      isActive: (user as any)?.mines_access_enabled === true && (userPlanActive || isApprovedActive),
-      canOpen: !!(user && userPlanActive && (user as any)?.mines_access_enabled === true),
-      lastUsedAt: (user as any)?.mines_last_used_at,
-    },
-    {
-      id: "crash",
-      title: "Crash",
-      subtitle: "Predictor module",
-      accessEnabled: (user as any)?.crash_access_enabled === true,
-      isActive: (user as any)?.crash_access_enabled === true && (userPlanActive || isApprovedActive),
-      canOpen: !!(user && (user as any)?.crash_access_enabled === true && (userPlanActive || isApprovedActive)),
-      lastUsedAt: (user as any)?.crash_last_used_at,
-    },
-    {
-      id: "blackjack",
-      title: "Blackjack",
-      subtitle: "Predictor module",
-      accessEnabled: (user as any)?.blackjack_access_enabled === true,
-      isActive: (user as any)?.blackjack_access_enabled === true && (userPlanActive || isApprovedActive),
-      canOpen: !!(user && userPlanActive && (user as any)?.blackjack_access_enabled === true),
-      lastUsedAt: (user as any)?.blackjack_last_used_at,
-    },
-    {
-      id: "moles",
-      title: "Moles",
-      subtitle: "Predictor module",
-      accessEnabled: (user as any)?.moles_access_enabled === true,
-      isActive: (user as any)?.moles_access_enabled === true && (userPlanActive || isApprovedActive),
-      canOpen: !!(user && (user as any)?.moles_access_enabled === true && (userPlanActive || isApprovedActive)),
-      lastUsedAt: (user as any)?.moles_last_used_at,
-    },
-  ];
+      {
+        id: "mines",
+        title: "Mines",
+        subtitle: "Predictor module",
+        accessEnabled: (user as any)?.mines_access_enabled === true,
+        isActive: (user as any)?.mines_access_enabled === true && (userPlanActive || isApprovedActive),
+        canOpen: !!(user && userPlanActive && (user as any)?.mines_access_enabled === true),
+        lastUsedAt: (user as any)?.mines_last_used_at,
+      },
+      {
+        id: "crash",
+        title: "Crash",
+        subtitle: "Predictor module",
+        accessEnabled: (user as any)?.crash_access_enabled === true,
+        isActive: (user as any)?.crash_access_enabled === true && (userPlanActive || isApprovedActive),
+        canOpen: !!(user && (user as any)?.crash_access_enabled === true && (userPlanActive || isApprovedActive)),
+        lastUsedAt: (user as any)?.crash_last_used_at,
+      },
+      {
+        id: "blackjack",
+        title: "Blackjack",
+        subtitle: "Predictor module",
+        accessEnabled: (user as any)?.blackjack_access_enabled === true,
+        isActive: (user as any)?.blackjack_access_enabled === true && (userPlanActive || isApprovedActive),
+        canOpen: !!(user && userPlanActive && (user as any)?.blackjack_access_enabled === true),
+        lastUsedAt: (user as any)?.blackjack_last_used_at,
+      },
+      {
+        id: "moles",
+        title: "Moles",
+        subtitle: "Predictor module",
+        accessEnabled: (user as any)?.moles_access_enabled === true,
+        isActive: (user as any)?.moles_access_enabled === true && (userPlanActive || isApprovedActive),
+        canOpen: !!(user && (user as any)?.moles_access_enabled === true && (userPlanActive || isApprovedActive)),
+        lastUsedAt: (user as any)?.moles_last_used_at,
+      },
+    ];
 
   return (
     <div className="rounded-2xl border border-border bg-background/30 p-6">
@@ -760,7 +790,7 @@ function PredictorAssets({
         <div
           className={cn(
             "text-xs font-mono font-medium tracking-widest uppercase px-4 py-2 rounded-full border backdrop-blur-md",
-            planActive ? "text-accent bg-accent/10 border-accent/20" : "text-red-200 bg-red-500/10 border-red-500/30",
+            planActive ? "text-rose-300 bg-rose-500/10 border-rose-500/25" : "text-red-200 bg-red-500/10 border-red-500/30",
           )}
         >
           {planDisplay} {planActive ? "Active" : "Inactive"}
@@ -768,37 +798,49 @@ function PredictorAssets({
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {items.map((it) => (
-          <div key={it.id} className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-6 flex flex-col">
+        {items.map((it) => {
+          const thumb =
+            it.id === "mines"
+              ? STAKE_ORIGINALS_MEDIA.mines
+              : it.id === "crash"
+                ? STAKE_ORIGINALS_MEDIA.crash
+                : it.id === "blackjack"
+                  ? STAKE_ORIGINALS_MEDIA.blackjack
+                  : STAKE_ORIGINALS_MEDIA.moles;
+          return (
+          <div key={it.id} className="rounded-2xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-5 flex flex-col">
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="text-xs uppercase tracking-widest text-muted-foreground">{it.subtitle}</div>
-                <div className="mt-1 text-2xl font-semibold">{it.title}</div>
+              <div className="flex items-center gap-3.5">
+                <img src={thumb} alt={it.title} className="w-12 aspect-[3/4] rounded-xl object-cover ring-1 ring-white/15 shrink-0" />
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{it.subtitle}</div>
+                  <div className="mt-0.5 text-xl font-bold">{it.title}</div>
+                </div>
               </div>
               <div
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold",
-                  it.isActive ? "bg-accent/10 border-accent/20 text-accent" : "bg-red-500/10 border-red-500/30 text-red-200",
+                  it.isActive ? "bg-rose-500/10 border-rose-500/25 text-rose-300" : "bg-red-500/10 border-red-500/30 text-red-200",
                 )}
               >
-                <span className={cn("size-1.5 rounded-full", it.isActive ? "bg-accent shadow-[0_0_12px_var(--glow)]" : "bg-red-200/60")} />
+                <span className={cn("size-1.5 rounded-full", it.isActive ? "bg-rose-400 shadow-[0_0_12px_var(--glow)]" : "bg-red-200/60")} />
                 {it.isActive ? "Active" : "Inactive"}
               </div>
             </div>
 
             <div className="mt-4 grid gap-3 text-sm text-muted-foreground">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#06080d]/80 px-4 py-3">
                 <div className="text-xs">Access enabled</div>
                 <div
                   className={cn(
-                    "text-[10px] font-medium tracking-widest uppercase rounded-md px-2 py-0.5 border",
-                    it.accessEnabled ? "bg-accent/10 border-accent/20 text-accent" : "bg-white/5 border-white/10 text-muted-foreground",
+                    "font-mono text-[10px] font-medium tracking-widest uppercase rounded-md px-2 py-0.5 border",
+                    it.accessEnabled ? "bg-rose-500/10 border-rose-500/25 text-rose-300" : "bg-white/5 border-white/10 text-muted-foreground",
                   )}
                 >
                   {it.accessEnabled ? "Enabled" : "Disabled"}
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#06080d]/80 px-4 py-3">
                 <div className="text-xs">Last used</div>
                 <div className="text-xs font-mono text-foreground">{formatTicketTime(it.lastUsedAt) || "--"}</div>
               </div>
@@ -836,7 +878,8 @@ function PredictorAssets({
               </button>
             </div>
           </div>
-        ))}
+        );
+        })}
       </div>
     </div>
   );

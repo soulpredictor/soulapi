@@ -20,6 +20,8 @@ const PLANS: CategoryPlan[] = [
     name: "Growth Stack",
     tag: "Most popular",
     highlight: true,
+    saleBadge: "Xmas Sale",
+    priceSubtitle: "Christmas Sale — ask for holiday discount on Telegram",
     priceWeekly: "Contact!",
     priceMonthly: "Contact!",
     ctaHref: "https://t.me/oglibe",
@@ -57,12 +59,19 @@ export const Route = createFileRoute("/web-services")({
           <span className="text-gradient">Websites</span> that look premium and convert.
         </>
       }
-      heroDescription="Design, development, SEO, and social-ready assets — delivered in a weekly rhythm with clear scope and measurable results."
+      heroDescription="Design, development, SEO, and social-ready assets — delivered cleanly with clear scope and measurable results."
+      heroShowcaseTitle="Included Capabilities"
+      heroShowcaseBadge="Xmas Sale"
+      heroShowcaseItems={[
+        { title: "Landing Pages", subtitle: "High conversion" },
+        { title: "Full Platforms", subtitle: "React & Next.js" },
+        { title: "Technical SEO", subtitle: "Core Web Vitals" },
+        { title: "UI / UX Design", subtitle: "Custom systems" },
+      ]}
       pricingEyebrow="Plans"
       pricingTitle={<>Web services pricing.</>}
-      pricingDescription="Weekly or monthly plans for web, SEO, and social content. Pick a plan or request a custom scope."
+      pricingDescription="Custom-scoped web, SEO, and growth plans. Contact on Telegram to start."
       plans={PLANS}
-      showHeroPricingArrow
     />
   ),
   head: () => ({

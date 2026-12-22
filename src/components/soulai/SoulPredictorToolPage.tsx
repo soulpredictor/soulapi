@@ -3,6 +3,8 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Shield, Sparkles } from "lucide-react";
 import { SoulAIFooter, SoulAINavbar } from "@/components/soulai/SoulAIChrome";
+import { WinterBackdrop } from "@/components/soulai/WinterTheme";
+import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
 import { cn } from "@/lib/utils";
 import {
   clearStoredSession,
@@ -165,27 +167,30 @@ export default function SoulPredictorToolPage({ predictorId }: { predictorId: Pr
   const isLocked = !planActive && plan !== "free";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
+      <WinterBackdrop />
       <SoulAINavbar mode="page" />
-      <main className="relative overflow-hidden pt-40 pb-24 md:pt-44 md:pb-28 grain">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
-        <div className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 size-[900px] rounded-[50%] bg-[radial-gradient(circle,rgba(216,255,69,0.12),transparent_60%)] blur-3xl" />
-        <div className="pointer-events-none absolute top-44 -left-44 size-[520px] rounded-[50%] bg-[radial-gradient(circle,rgba(120,120,255,0.10),transparent_60%)] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-44 -right-36 size-[640px] rounded-[50%] bg-[radial-gradient(circle,rgba(216,255,69,0.10),transparent_60%)] blur-3xl" />
-
+      <main className="relative z-10 overflow-hidden pt-32 pb-20 md:pt-40 md:pb-24">
         <Container className="relative max-w-[1560px] 2xl:max-w-[1720px] lg:px-12 2xl:px-16">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/50 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--glow)]" />
-                Predictor
+            <div className="flex items-center gap-4">
+              <img
+                src={STAKE_ORIGINALS_MEDIA[predictorId]}
+                alt={title}
+                className="w-16 sm:w-20 aspect-[3/4] shrink-0 rounded-xl object-cover ring-1 ring-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.75)]"
+              />
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0d13]/85 px-3.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate-300 backdrop-blur">
+                  <span className="size-1.5 rounded-full bg-rose-500 shadow-[0_0_10px_var(--glow)]" />
+                  Predictor
+                </div>
+                <h1 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight">
+                  {title} <span className="text-gradient">tool</span>
+                </h1>
+                <p className="mt-2 text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed">
+                  Live access + scripts are loaded from your account. If you don’t have access, request it here.
+                </p>
               </div>
-              <h1 className="mt-5 text-4xl md:text-5xl font-semibold tracking-tight">
-                {title} <span className="text-gradient">tool</span>
-              </h1>
-              <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed">
-                Live access + scripts are loaded from your account. If you don’t have access, request it here.
-              </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch gap-2">
@@ -214,16 +219,16 @@ export default function SoulPredictorToolPage({ predictorId }: { predictorId: Pr
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-6 sm:p-8 shadow-elegant">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-6 sm:p-8 shadow-elegant">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <Shield className="size-4 text-accent" />
+                  <Shield className="size-4 text-rose-400" />
                   Status
                 </div>
                 <div
                   className={cn(
-                    "text-[10px] font-medium tracking-widest uppercase px-3 py-1 rounded-full border backdrop-blur-md",
-                    planActive ? "text-accent bg-accent/10 border-accent/20" : "text-red-200 bg-red-500/10 border-red-500/30",
+                    "font-mono text-[10px] font-medium tracking-widest uppercase px-3 py-1 rounded-full border backdrop-blur-md",
+                    planActive ? "text-rose-300 bg-rose-500/10 border-rose-500/25" : "text-red-200 bg-red-500/10 border-red-500/30",
                   )}
                 >
                   {planDisplay} {planActive ? "Active" : "Inactive"}
@@ -231,26 +236,26 @@ export default function SoulPredictorToolPage({ predictorId }: { predictorId: Pr
               </div>
 
               <div className="mt-6 grid gap-3 text-sm text-muted-foreground">
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#06080d]/80 px-4 py-3">
                   <div className="text-xs">Module access</div>
                   <div
                     className={cn(
-                      "text-[10px] font-medium tracking-widest uppercase rounded-md px-2 py-0.5 border",
-                      accessEnabled ? "bg-accent/10 border-accent/20 text-accent" : "bg-white/5 border-white/10 text-muted-foreground",
+                      "font-mono text-[10px] font-medium tracking-widest uppercase rounded-md px-2 py-0.5 border",
+                      accessEnabled ? "bg-rose-500/10 border-rose-500/25 text-rose-300" : "bg-white/5 border-white/10 text-muted-foreground",
                     )}
                   >
                     {accessEnabled ? "Enabled" : "Disabled"}
                   </div>
                 </div>
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/30 px-4 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#06080d]/80 px-4 py-3">
                   <div className="text-xs">Launch status</div>
                   <div
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold",
-                      canOpen ? "bg-accent/10 border-accent/20 text-accent" : "bg-red-500/10 border-red-500/30 text-red-200",
+                      "inline-flex items-center gap-2 rounded-lg border px-3 py-1 text-xs font-semibold",
+                      canOpen ? "bg-rose-500/10 border-rose-500/25 text-rose-300" : "bg-red-500/10 border-red-500/30 text-red-200",
                     )}
                   >
-                    <span className={cn("size-1.5 rounded-full", canOpen ? "bg-accent shadow-[0_0_12px_var(--glow)]" : "bg-red-200/60")} />
+                    <span className={cn("size-1.5 rounded-full", canOpen ? "bg-rose-400 shadow-[0_0_12px_var(--glow)]" : "bg-red-200/60")} />
                     {canOpen ? "Ready" : "Locked"}
                   </div>
                 </div>
@@ -265,7 +270,7 @@ export default function SoulPredictorToolPage({ predictorId }: { predictorId: Pr
               </div>
 
               {!accessEnabled && (
-                <div className="mt-6 rounded-2xl border border-border bg-background/30 p-5">
+                <div className="mt-6 rounded-xl border border-border bg-background/30 p-5">
                   <div className="flex items-center gap-2 text-sm font-semibold">
                     <Sparkles className="size-4 text-accent" />
                     Request access
@@ -309,13 +314,13 @@ export default function SoulPredictorToolPage({ predictorId }: { predictorId: Pr
               )}
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-6 sm:p-8 shadow-elegant">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-5 sm:p-8 shadow-elegant">
               <div className="flex items-center justify-between gap-3">
                 <div className="text-sm font-semibold">Scripts</div>
                 <div className="text-xs text-muted-foreground">{assetsQuery.isFetching ? "Refreshing" : "Loaded"}</div>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-border bg-background/30 p-4">
+              <div className="mt-4 rounded-xl border border-border bg-background/30 p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="text-xs text-muted-foreground">Availability</div>
                   <div

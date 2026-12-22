@@ -13,6 +13,7 @@ import {
   type SoulUser,
 } from "@/lib/soulpredictor";
 import PredictorLayout from "./PredictorLayout";
+import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
 
 const STAKE_TOKEN_STORAGE_KEY = "soulai_stake_api_token";
 const TOTAL_HOLES = 7;
@@ -245,7 +246,7 @@ export default function MolesPredictor() {
   }, [canUse, connection]);
 
   const statusLightClass = useMemo(() => {
-    if (connection === "connected") return "bg-accent shadow-[0_0_12px_var(--glow)]";
+    if (connection === "connected") return "bg-rose-400 shadow-[0_0_12px_var(--glow)]";
     if (connection === "connecting") return "bg-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.6)]";
     return "bg-red-200/60";
   }, [connection]);
@@ -254,6 +255,7 @@ export default function MolesPredictor() {
     <PredictorLayout
       title="Moles"
       subtitle="Automated Prediction"
+      gameImage={STAKE_ORIGINALS_MEDIA.moles}
       statusBadge={statusBadge}
       loading={loginQuery.isLoading || loginQuery.isFetching}
       infoCards={[
@@ -267,9 +269,9 @@ export default function MolesPredictor() {
         { label: "Model", value: "Codex 5.3", icon: <Shield className="size-3" /> },
       ]}
     >
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr] xl:grid-cols-[1fr_1.6fr]">
+      <div className="grid gap-4 lg:grid-cols-[0.85fr_1.35fr] items-start">
         {/* ── Connection card ── */}
-        <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-4 shadow-elegant order-2 lg:order-1 flex flex-col">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-4 sm:p-5 shadow-elegant order-2 lg:order-1 flex flex-col">
           <h2 className="text-base font-semibold mb-3">Connection</h2>
 
           {!canUse && (
@@ -332,27 +334,21 @@ export default function MolesPredictor() {
                 ? "Connecting…"
                 : "Connect"}
             </button>
-
-            <div className="rounded-xl border border-border bg-background/20 p-4 text-sm text-muted-foreground">
-              Extension-only predictor. Place a bet on Stake Moles and the AI highlights the
-              optimal hole automatically.
-            </div>
           </div>
 
           {/* How it works */}
-          <div className="mt-3 rounded-xl border border-border bg-background/20 p-3 space-y-2">
+          <div className="mt-3.5 rounded-xl border border-border bg-background/20 p-3 space-y-2">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               How it works
             </p>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
               {[
                 { step: "1", text: "Paste your Stake API token and click Connect." },
                 { step: "2", text: "Place a bet on Stake Moles as usual." },
-                { step: "3", text: "The optimal hole is highlighted in yellow automatically." },
-                { step: "4", text: "Click the glowing hole for the highest safe probability." },
+                { step: "3", text: "Click the glowing optimal hole highlighted." },
               ].map(({ step, text }) => (
-                <li key={step} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[10px] font-bold text-accent">
+                <li key={step} className="flex items-start gap-2">
+                  <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-[10px] font-bold text-rose-300">
                     {step}
                   </span>
                   <span>{text}</span>
@@ -360,88 +356,55 @@ export default function MolesPredictor() {
               ))}
             </ul>
           </div>
-
-          {/* Stats */}
-          <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-            <div className="rounded-xl border border-border bg-background/20 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">
-                Bets Scanned
-              </p>
-              <p className="text-lg font-bold text-accent">{betsCounter}</p>
-            </div>
-            <div className="rounded-xl border border-border bg-background/20 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">
-                Optimal Hole
-              </p>
-              <p className="text-lg font-bold text-accent">
-                {predictedHole !== null ? `#${predictedHole + 1}` : "—"}
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* ── Hole grid + prediction card ── */}
-        <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-4 shadow-elegant order-1 lg:order-2">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-4 sm:p-5 shadow-elegant order-1 lg:order-2">
           {/* Meta bar */}
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="text-xs text-muted-foreground font-mono">{roundInfo || "Waiting for extension…"}</div>
-            <div className="rounded-full border border-accent/20 bg-accent/5 px-3 py-1 text-[10px] font-medium text-accent">
+            <div className="rounded-md border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-[10px] font-medium text-rose-300">
               {strategyChip}
             </div>
           </div>
 
-          {/* 2-3-2 absolute hole board — fixed px positions for consistent spacing */}
-          {/* Container height = 3 rows of 100px holes + 2 gaps of 20px = 340px */}
-          <div className="relative w-full my-4 mx-auto" style={{ height: "340px", maxWidth: "540px" }}>
-            {[0, 1, 2, 3, 4, 5, 6].map((holeIdx) => {
-              const isOptimal = predictedHole === holeIdx;
-              const holeNum = holeIdx + 1;
-
-              // Fixed pixel positions: hole size 100px, horizontal gap 80px between holes
-              // Row y-centers: 50px, 170px, 290px (vertical gap 120px between rows)
-              // Row 1: holes 0,1 — centered in 540px → x centers at 180, 360
-              // Row 2: holes 2,3,4 — x centers at 90, 270, 450
-              // Row 3: holes 5,6 — same as row 1 → x centers at 180, 360
-              const holeSize = 100;
-              const positions = [
-                { top: 0,    left: 130  }, // hole 0
-                { top: 0,    left: 310  }, // hole 1
-                { top: 120,  left: 40   }, // hole 2
-                { top: 120,  left: 220  }, // hole 3
-                { top: 120,  left: 400  }, // hole 4
-                { top: 240,  left: 130  }, // hole 5
-                { top: 240,  left: 310  }, // hole 6
-              ];
-              const pos = positions[holeIdx];
-
-              return (
-                <div
-                  key={holeIdx}
-                  className={cn(
-                    "absolute rounded-full flex items-center justify-center font-extrabold select-none cursor-default transition-all duration-300",
-                    isOptimal ? "is-predicted" : ""
-                  )}
-                  style={{
-                    top: pos.top,
-                    left: pos.left,
-                    width: holeSize,
-                    height: holeSize,
-                    border: isOptimal ? "12px solid rgba(250, 204, 21, 0.92)" : "12px solid rgba(102, 136, 168, 0.33)",
-                    background: isOptimal
-                      ? "radial-gradient(circle, rgba(48, 71, 98, 0.55) 0%, rgba(24, 38, 58, 0.44) 72%)"
-                      : "radial-gradient(circle, rgba(32, 58, 80, 0.34) 0%, rgba(24, 44, 65, 0.22) 72%)",
-                    boxShadow: isOptimal
-                      ? "inset 0 0 0 10px rgba(46, 66, 96, 0.84), 0 0 0 2px rgba(250, 204, 21, 0.28), 0 0 34px rgba(250, 204, 21, 0.4)"
-                      : "inset 0 0 0 10px rgba(28, 50, 72, 0.7)",
-                    color: isOptimal ? "#fde68a" : "#eff6ff",
-                    textShadow: "0 1px 6px rgba(0, 0, 0, 0.45)",
-                    fontSize: "1.1rem",
-                  }}
-                >
-                  <span className="relative z-10">{holeNum}</span>
-                </div>
-              );
-            })}
+          {/* Responsive 2-3-2 hole board — fits cleanly inside card on every screen size with zero overflow */}
+          <div className="my-5 mx-auto flex flex-col items-center gap-4 sm:gap-5 w-full max-w-[460px]">
+            {[
+              [0, 1],
+              [2, 3, 4],
+              [5, 6],
+            ].map((row, rIdx) => (
+              <div key={rIdx} className="flex items-center justify-center gap-4 sm:gap-8">
+                {row.map((holeIdx) => {
+                  const isOptimal = predictedHole === holeIdx;
+                  const holeNum = holeIdx + 1;
+                  return (
+                    <div
+                      key={holeIdx}
+                      className={cn(
+                        "size-[76px] sm:size-[96px] rounded-full flex items-center justify-center font-extrabold select-none cursor-default transition-all duration-300 border-[8px] sm:border-[11px]",
+                        isOptimal ? "is-predicted" : ""
+                      )}
+                      style={{
+                        borderColor: isOptimal ? "rgba(250, 204, 21, 0.92)" : "rgba(102, 136, 168, 0.33)",
+                        background: isOptimal
+                          ? "radial-gradient(circle, rgba(48, 71, 98, 0.55) 0%, rgba(24, 38, 58, 0.44) 72%)"
+                          : "radial-gradient(circle, rgba(32, 58, 80, 0.34) 0%, rgba(24, 44, 65, 0.22) 72%)",
+                        boxShadow: isOptimal
+                          ? "inset 0 0 0 8px rgba(46, 66, 96, 0.84), 0 0 0 2px rgba(250, 204, 21, 0.28), 0 0 34px rgba(250, 204, 21, 0.4)"
+                          : "inset 0 0 0 8px rgba(28, 50, 72, 0.7)",
+                        color: isOptimal ? "#fde68a" : "#eff6ff",
+                        textShadow: "0 1px 6px rgba(0, 0, 0, 0.45)",
+                        fontSize: "1.05rem",
+                      }}
+                    >
+                      <span className="relative z-10">{holeNum}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
           {/* Primary advice banner */}
@@ -485,7 +448,7 @@ export default function MolesPredictor() {
               {probabilities.map((item) => (
                 <span
                   key={item.hole}
-                  className="rounded-lg border border-accent/30 bg-accent/10 px-2.5 py-1 text-[11px] font-bold text-accent"
+                  className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 font-mono text-[11px] font-bold text-rose-300"
                 >
                   H{item.hole + 1} {Math.round(item.probability * 100)}%
                 </span>
@@ -495,9 +458,9 @@ export default function MolesPredictor() {
 
           {/* Important note moved to bottom right */}
           <div className="mt-auto pt-4">
-            <div className="rounded-xl border border-accent/20 bg-accent/5 p-3 flex items-start gap-2.5">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[10px] font-bold text-accent">
-                ⚡
+            <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-3 flex items-start gap-2.5">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-rose-500/20 text-[10px] font-bold text-rose-300">
+                ❄
               </span>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Moles prediction uses latest resolved rounds and transition learning from API snapshots. It adapts to fresh table state and highlights the highest-probability hole.

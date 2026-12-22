@@ -14,6 +14,7 @@ import {
   type SoulUser,
 } from "@/lib/soulpredictor";
 import PredictorLayout from "./PredictorLayout";
+import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
 
 const GRID_SIZE = 25;
 const STAKE_TOKEN_STORAGE_KEY = "soulai_stake_api_token";
@@ -243,7 +244,7 @@ export default function MinesPredictor() {
   }, [canUse, connection]);
 
   const statusLightClass = useMemo(() => {
-    if (connection === "connected") return "bg-accent shadow-[0_0_12px_var(--glow)]";
+    if (connection === "connected") return "bg-rose-400 shadow-[0_0_12px_var(--glow)]";
     if (connection === "connecting") return "bg-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.6)]";
     return "bg-red-200/60";
   }, [connection]);
@@ -252,6 +253,7 @@ export default function MinesPredictor() {
     <PredictorLayout
       title="Mines"
       subtitle="Automated Prediction"
+      gameImage={STAKE_ORIGINALS_MEDIA.mines}
       statusBadge={statusBadge}
       loading={loginQuery.isLoading || loginQuery.isFetching}
       infoCards={[
@@ -261,8 +263,8 @@ export default function MinesPredictor() {
         { label: "Model", value: "Codex 5.3", icon: <Shield className="size-3" /> },
       ]}
     >
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-        <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-4 shadow-elegant order-2 lg:order-1">
+      <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr] items-start">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-4 sm:p-5 shadow-elegant order-2 lg:order-1">
           <h2 className="text-base font-semibold mb-3">Connection</h2>
 
           {!canUse && (
@@ -308,30 +310,25 @@ export default function MinesPredictor() {
                 "w-full py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all",
                 connection === "connected"
                   ? "bg-red-500/10 border border-red-500/30 text-red-200 hover:border-red-500/50 active:scale-[0.98]"
-                  : "bg-accent text-accent-foreground hover:shadow-[0_0_30px_var(--glow)] active:scale-[0.98]",
+                  : "bg-accent text-accent-foreground hover:bg-rose-500 hover:shadow-[0_0_30px_var(--glow)] active:scale-[0.98]",
                 (!canUse || !stakeToken.trim() || connection === "connecting") && "opacity-60 cursor-not-allowed"
               )}
             >
               {connection === "connected" ? "Disconnect" : connection === "connecting" ? "Connecting…" : "Connect"}
             </button>
-
-            <div className="rounded-xl border border-border bg-background/20 p-4 text-sm text-muted-foreground">
-              Mines predictions are extension-only. Place a bet on Stake Mines and the predictor will auto-reveal the suggested safe tiles.
-            </div>
           </div>
 
           {/* How it works */}
-          <div className="mt-3 rounded-xl border border-border bg-background/20 p-3 space-y-2">
+          <div className="mt-3.5 rounded-xl border border-border bg-background/20 p-3 space-y-2">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">How it works</p>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
               {[
                 { step: "1", text: "Paste your Stake API token and click Connect." },
                 { step: "2", text: "Place a bet on Stake Mines as usual." },
-                { step: "3", text: "Safe tiles are highlighted on the grid automatically." },
-                { step: "4", text: "Click only the highlighted green tiles to stay safe." },
+                { step: "3", text: "Only click the highlighted frost diamond tiles." },
               ].map(({ step, text }) => (
-                <li key={step} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[10px] font-bold text-accent">
+                <li key={step} className="flex items-start gap-2">
+                  <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-[10px] font-bold text-rose-300">
                     {step}
                   </span>
                   <span>{text}</span>
@@ -339,29 +336,9 @@ export default function MinesPredictor() {
               ))}
             </ul>
           </div>
-
-          {/* Live stats strip */}
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-border bg-background/20 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">Bets Scanned</p>
-              <p className="text-lg font-bold text-accent">{betsCounter}</p>
-            </div>
-            <div className="rounded-xl border border-border bg-background/20 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">Active Mines</p>
-              <p className="text-lg font-bold text-accent">{minesCount ?? "—"}</p>
-            </div>
-          </div>
-
-          {/* Quick tip */}
-          <div className="mt-3 rounded-xl border border-accent/20 bg-accent/5 p-3 flex items-start gap-2.5">
-            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[10px] font-bold text-accent">⚡</span>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Tiles reveal automatically once a bet is detected. Only click the <span className="text-accent font-semibold">highlighted green tiles</span> to stay safe.
-            </p>
-          </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-4 shadow-elegant order-1 lg:order-2">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-4 sm:p-5 shadow-elegant order-1 lg:order-2">
           <style>{`
             @keyframes tile-reveal {
               0% { opacity: 0; transform: scale(0.55) rotate(-6deg); box-shadow: none; }
@@ -372,8 +349,8 @@ export default function MinesPredictor() {
               animation: tile-reveal 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             }
           `}</style>
-          <div className="mx-auto w-full">
-            <div className="grid grid-cols-5 gap-2 sm:gap-3">
+          <div className="mx-auto w-full max-w-[420px]">
+            <div className="grid grid-cols-5 gap-2 sm:gap-2.5">
               {Array.from({ length: GRID_SIZE }).map((_, idx) => {
                 const isGem = revealedGems.has(idx);
                 return (
@@ -383,15 +360,15 @@ export default function MinesPredictor() {
                     disabled
                     className={cn(
                       "aspect-square border transition-colors duration-200",
-                      "bg-background/35 border-border shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]",
-                      isGem && "tile-gem border-accent/60 shadow-[0_0_22px_rgba(216,255,69,0.35)]"
+                      "bg-[#06080d]/90 border-white/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]",
+                      isGem && "tile-gem border-sky-300/80 shadow-[0_0_24px_rgba(56,189,248,0.45)]"
                     )}
                     style={
                       isGem
                         ? {
                             borderRadius: "12px",
                             background:
-                              "linear-gradient(180deg, rgba(216,255,69,0.97) 0%, rgba(180,230,30,0.75) 100%)",
+                              "linear-gradient(180deg, rgba(224,242,254,0.98) 0%, rgba(56,189,248,0.82) 100%)",
                           }
                         : { borderRadius: "12px" }
                     }

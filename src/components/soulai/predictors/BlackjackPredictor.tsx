@@ -13,6 +13,7 @@ import {
   type SoulUser,
 } from "@/lib/soulpredictor";
 import PredictorLayout from "./PredictorLayout";
+import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
 
 const STAKE_TOKEN_STORAGE_KEY = "soulai_stake_api_token";
 
@@ -33,9 +34,9 @@ const ACTION_CONFIG: Record<
   },
   stand: {
     label: "STAND",
-    color: "text-accent",
-    bg: "bg-accent/10",
-    border: "border-accent/30",
+    color: "text-sky-300",
+    bg: "bg-sky-500/15",
+    border: "border-sky-400/35",
     desc: "Keep your current hand and end your turn.",
   },
   double: {
@@ -292,7 +293,7 @@ export default function BlackjackPredictor() {
   }, [canUse, connection]);
 
   const statusLightClass = useMemo(() => {
-    if (connection === "connected") return "bg-accent shadow-[0_0_12px_var(--glow)]";
+    if (connection === "connected") return "bg-rose-400 shadow-[0_0_12px_var(--glow)]";
     if (connection === "connecting") return "bg-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.6)]";
     return "bg-red-200/60";
   }, [connection]);
@@ -308,6 +309,7 @@ export default function BlackjackPredictor() {
     <PredictorLayout
       title="Blackjack"
       subtitle="AI Strategy Advisor"
+      gameImage={STAKE_ORIGINALS_MEDIA.blackjack}
       statusBadge={statusBadge}
       loading={loginQuery.isLoading || loginQuery.isFetching}
       infoCards={[
@@ -316,9 +318,9 @@ export default function BlackjackPredictor() {
         { label: "Model", value: "Codex 5.3", icon: <Shield className="size-3" /> },
       ]}
     >
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr] xl:grid-cols-[1fr_1.6fr]">
+      <div className="grid gap-4 lg:grid-cols-[0.85fr_1.35fr] items-start">
         {/* Connection card */}
-        <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-4 shadow-elegant order-2 lg:order-1 flex flex-col">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-4 sm:p-5 shadow-elegant order-2 lg:order-1 flex flex-col">
           <h2 className="text-base font-semibold mb-3">Connection</h2>
 
           {!canUse && (
@@ -383,35 +385,24 @@ export default function BlackjackPredictor() {
             </button>
           </div>
 
-          {/* How it works */}
-          <div className="mt-3 rounded-xl border border-border bg-background/20 p-3 space-y-2">
+          <div className="mt-3.5 rounded-xl border border-border bg-background/20 p-3 space-y-2">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               How it works
             </p>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
               {[
                 { step: "1", text: "Paste your Stake API token and click Connect." },
                 { step: "2", text: "Start a Blackjack game on Stake." },
-                { step: "3", text: "The AI reads your hand and dealer card automatically." },
-                { step: "4", text: "Follow the action — Hit, Stand, Double, or Split." },
+                { step: "3", text: "Follow Hit, Stand, Double, or Split advice." },
               ].map(({ step, text }) => (
-                <li key={step} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[10px] font-bold text-accent">
+                <li key={step} className="flex items-start gap-2">
+                  <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-[10px] font-bold text-rose-300">
                     {step}
                   </span>
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="mt-3 rounded-xl border border-accent/20 bg-accent/5 p-3 flex items-start gap-2.5">
-            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[10px] font-bold text-accent">
-              ℹ
-            </span>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              <span className="text-accent font-semibold">Live Tracking:</span> The predictor automatically detects splits, soft totals, and dealer up-cards via the extension to provide real-time optimal strategy.
-            </p>
           </div>
 
           {/* Recent history */}
@@ -445,27 +436,10 @@ export default function BlackjackPredictor() {
               </div>
             )}
           </div>
-
-          <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-            <div className="rounded-xl border border-border bg-background/20 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">
-                Hands Analyzed
-              </p>
-              <p className="text-lg font-bold text-accent">{betsCounter}</p>
-            </div>
-            <div className="rounded-xl border border-border bg-background/20 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">
-                Last Action
-              </p>
-              <p className="text-lg font-bold text-accent">
-                {currentAction ? ACTION_CONFIG[currentAction].label : "—"}
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Prediction display card */}
-        <div className="rounded-2xl border border-border bg-surface/40 backdrop-blur-xl p-4 shadow-elegant order-1 lg:order-2 flex flex-col">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0d13]/85 backdrop-blur-xl p-4 sm:p-5 shadow-elegant order-1 lg:order-2 flex flex-col">
           <style>{`
             .bj-card-row {
               display: flex;
@@ -548,14 +522,14 @@ export default function BlackjackPredictor() {
                 : "Waiting for extension…"}
             </div>
             {prediction?.strategy && (
-              <div className="rounded-full border border-accent/20 bg-accent/5 px-3 py-1 text-[10px] font-medium text-accent">
+              <div className="rounded-md border border-accent/20 bg-accent/5 px-3 py-1 text-[10px] font-medium text-accent">
                 {prediction.strategy}
               </div>
             )}
           </div>
 
           {/* Visual Felt Area */}
-          <div className="flex-1 min-h-[300px] flex flex-col items-center justify-center py-6 px-4 relative">
+          <div className="flex-1 min-h-[230px] flex flex-col items-center justify-center py-4 px-4 relative">
             {prediction?.playable && prediction.dealer_cards ? (
               <>
                 {/* Dealer Area */}
@@ -573,7 +547,7 @@ export default function BlackjackPredictor() {
                     )}
                   </div>
                   {prediction.dealer_up_rank && (
-                    <div className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground/60 bg-background/50 px-3 py-1 rounded-full border border-white/5">
+                    <div className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground/60 bg-background/50 px-3 py-1 rounded-md border border-white/5">
                       Dealer shows {prediction.dealer_up_rank}
                     </div>
                   )}
@@ -602,7 +576,7 @@ export default function BlackjackPredictor() {
                           ))}
                         </div>
                         <div className="mt-3 flex items-center gap-2">
-                          <div className="text-sm font-bold bg-white/10 px-3 py-1 rounded-full text-white">
+                          <div className="text-sm font-bold bg-white/10 px-3 py-1 rounded-md text-white">
                             {hTotal}
                             {isSoft && !bust && <span className="ml-1 text-[10px] text-accent">Soft</span>}
                             {bust && <span className="ml-1 text-[10px] text-red-400">BUST</span>}
@@ -638,7 +612,7 @@ export default function BlackjackPredictor() {
               <div
                 key={betsCounter}
                 className={cn(
-                  "action-pop w-full max-w-[320px] rounded-2xl border p-4 text-center shadow-lg",
+                  "action-pop w-full max-w-[320px] rounded-xl border p-4 text-center shadow-lg",
                   actionCfg.bg,
                   actionCfg.border
                 )}
@@ -652,12 +626,12 @@ export default function BlackjackPredictor() {
           )}
 
           <div className="mt-auto pt-4">
-            <div className="rounded-xl border border-accent/20 bg-accent/5 p-3 flex items-start gap-2.5">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[10px] font-bold text-accent">
-                ⚡
+            <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-3 flex items-start gap-2.5">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-rose-500/20 text-[10px] font-bold text-rose-300">
+                ❄
               </span>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                The AI uses <span className="text-accent font-semibold">basic strategy</span> combined with
+                The AI uses <span className="text-rose-300 font-semibold">basic strategy</span> combined with
                 real-time hand analysis. Always follow the recommendation for best expected value.
               </p>
             </div>

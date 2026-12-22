@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Github, Instagram, Linkedin, MessageCircle, Menu, X, Sparkles, Youtube } from "lucide-react";
+import { Mail, Menu, Send, User, X, Youtube } from "lucide-react";
+import soulaiSantaLogo from "@/assets/soulai-logo-santa.png";
 
 function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>;
@@ -13,21 +14,18 @@ function NavLinks({ mode, onNavigate }: { mode: NavMode; onNavigate?: () => void
   const items =
     mode === "landing"
       ? [
-          { label: "Home", kind: "hash" as const, href: "#home" },
-          { label: "Services", kind: "hash" as const, href: "#services" },
-          { label: "Projects", kind: "hash" as const, href: "#projects" },
+          { label: "Tools", kind: "hash" as const, href: "#tools" },
           { label: "Stake Tools", kind: "route" as const, to: "/stake-tools" },
           { label: "WebServices", kind: "route" as const, to: "/web-services" },
           { label: "Custom", kind: "route" as const, to: "/custom" },
-          { label: "About", kind: "hash" as const, href: "#about" },
-          { label: "Contact", kind: "hash" as const, href: "#contact" },
+          { label: "FAQ", kind: "hash" as const, href: "#contact" },
         ]
       : [
           { label: "Home", kind: "route" as const, to: "/" },
           { label: "Stake Tools", kind: "route" as const, to: "/stake-tools" },
           { label: "WebServices", kind: "route" as const, to: "/web-services" },
           { label: "Custom", kind: "route" as const, to: "/custom" },
-          { label: "Contact", kind: "hash" as const, href: "/#contact" },
+          { label: "FAQ", kind: "hash" as const, href: "/#contact" },
         ];
 
   return (
@@ -38,24 +36,33 @@ function NavLinks({ mode, onNavigate }: { mode: NavMode; onNavigate?: () => void
             key={`${item.kind}-${item.href}`}
             href={item.href}
             onClick={onNavigate}
-            className="group relative rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground active:scale-[0.98]"
+            className="min-h-0 px-3 py-2 text-[13px] font-medium text-slate-400 transition-colors hover:text-white"
           >
             {item.label}
-            <span className="pointer-events-none absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
           </a>
         ) : (
           <Link
             key={`${item.kind}-${item.to}`}
             to={item.to}
             onClick={onNavigate}
-            className="group relative rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground active:scale-[0.98]"
+            className="min-h-0 px-3 py-2 text-[13px] font-medium text-slate-400 transition-colors hover:text-white"
           >
             {item.label}
-            <span className="pointer-events-none absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
           </Link>
         ),
       )}
     </>
+  );
+}
+
+function BrandMark() {
+  return (
+    <div className="flex items-center gap-2.5">
+      <div className="size-8 shrink-0 overflow-hidden rounded-lg bg-[#07080c] ring-1 ring-white/15 flex items-center justify-center">
+        <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-contain p-0.5" />
+      </div>
+      <span className="font-mono text-base font-bold tracking-tight text-white">SoulAI</span>
+    </div>
   );
 }
 
@@ -64,153 +71,259 @@ export function SoulAINavbar({ mode = "page" }: { mode?: NavMode }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 20);
+    const on = () => setScrolled(window.scrollY > 12);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
 
   return (
-    <motion.header
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-3.5" : "py-5"}`}
-    >
-      <Container>
-        <div
-          className={`mx-auto flex w-full max-w-5xl items-center justify-between rounded-2xl border border-border px-4 py-3 transition-all duration-300 ${
-            scrolled ? "bg-background/80 backdrop-blur-2xl shadow-elegant" : "bg-surface/30 backdrop-blur-md"
-          }`}
-        >
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Top Christmas Sale announcement strip */}
+      <div className="border-b border-rose-500/20 bg-gradient-to-r from-[#050608] via-rose-950/35 to-[#050608] backdrop-blur-md">
+        <Container className="flex h-9 items-center justify-center text-center">
+          <p className="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-slate-300 truncate">
+            <span className="inline-flex shrink-0 items-center rounded-md bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-200">
+              Xmas Sale
+            </span>
+            <span className="truncate">
+              Up to <strong className="text-white">35% OFF</strong> Predictors &amp; Larp · Diamond{" "}
+              <strong className="text-white">₹349 / 12.99€</strong> · Obsidian{" "}
+              <strong className="text-white">₹549 / 15.99€</strong>
+            </span>
+            <Link to="/stake-tools" className="shrink-0 min-h-0 font-semibold text-rose-300 underline underline-offset-4 hover:text-white">
+              Claim Offer
+            </Link>
+          </p>
+        </Container>
+      </div>
+
+      {/* Full-width crisp obsidian navbar (matches reference #2) */}
+      <div
+        className={`border-b border-white/[0.08] transition-colors duration-300 ${
+          scrolled ? "bg-[#050608]/95 backdrop-blur-2xl" : "bg-[#050608]/80 backdrop-blur-xl"
+        }`}
+      >
+        <Container className="flex h-14 items-center justify-between gap-4">
           {mode === "landing" ? (
-            <a href="#home" className="flex items-center gap-2 pl-2">
-              <div className="size-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
-                <img src="/favicon.ico" alt="Logo" className="w-[130%] h-[130%] object-cover" />
-              </div>
-              <span className="font-display text-lg font-semibold tracking-tight">SoulAI</span>
+            <a href="#home" className="min-h-0 flex items-center">
+              <BrandMark />
             </a>
           ) : (
-            <Link to="/" className="flex items-center gap-2 pl-2">
-              <div className="size-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
-                <img src="/favicon.ico" alt="Logo" className="w-[130%] h-[130%] object-cover" />
-              </div>
-              <span className="font-display text-lg font-semibold tracking-tight">SoulAI</span>
+            <Link to="/" className="min-h-0 flex items-center">
+              <BrandMark />
             </Link>
           )}
-          <nav className="hidden md:flex items-center gap-1">
-            <NavLinks mode={mode} />
-          </nav>
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-3">
+            <nav className="hidden md:flex items-center gap-1 mr-2">
+              <NavLinks mode={mode} />
+            </nav>
+
             <Link
               to="/panel"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2.5 text-sm font-semibold text-accent-foreground transition-all hover:shadow-[0_0_30px_var(--glow)] hover:-translate-y-0.5 active:scale-[0.98]"
+              className="hidden sm:inline-flex min-h-0 items-center justify-center rounded-lg bg-white px-4 py-1.5 text-xs font-bold text-[#050608] transition-all hover:bg-rose-50 hover:shadow-[0_0_20px_rgba(255,255,255,0.22)] active:scale-[0.98]"
             >
               Stake Panel
-              <ArrowUpRight className="size-4" />
             </Link>
+
+            <div className="hidden md:flex items-center gap-1.5">
+              <a
+                href="https://t.me/oglibe"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+                className="min-h-0 grid size-8 place-items-center rounded-lg border border-white/12 bg-[#0b0d13] text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Send className="size-3.5" />
+              </a>
+              <a
+                href="https://youtube.com/@stakepredictorai"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="min-h-0 grid size-8 place-items-center rounded-lg border border-white/12 bg-[#0b0d13] text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Youtube className="size-3.5" />
+              </a>
+              <Link
+                to="/login"
+                aria-label="Account"
+                className="min-h-0 grid size-8 place-items-center rounded-lg border border-white/12 bg-[#0b0d13] text-slate-300 transition-colors hover:border-rose-500/45 hover:text-rose-300"
+              >
+                <User className="size-3.5" />
+              </Link>
+            </div>
+
             <button
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden grid place-items-center size-10 rounded-xl border border-border bg-surface/50 active:scale-[0.98]"
+              className="md:hidden min-h-0 grid place-items-center size-9 rounded-lg border border-white/12 bg-[#0b0d13] text-white active:scale-[0.98]"
             >
               {open ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
           </div>
-        </div>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="md:hidden mt-2 rounded-2xl border border-border bg-background/90 backdrop-blur-xl p-4"
-            >
-              <div className="flex flex-col">
-                <NavLinks
-                  mode={mode}
-                  onNavigate={() => {
-                    setOpen(false);
-                  }}
-                />
+        </Container>
+      </div>
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="md:hidden border-b border-white/10 bg-[#050608]/95 backdrop-blur-2xl px-4 py-4"
+          >
+            <div className="flex flex-col gap-1">
+              <NavLinks
+                mode={mode}
+                onNavigate={() => {
+                  setOpen(false);
+                }}
+              />
+              <div className="mt-3 flex items-center gap-2">
                 <Link
                   to="/panel"
                   onClick={() => setOpen(false)}
-                  className="mt-2 inline-flex justify-center rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground"
+                  className="inline-flex flex-1 justify-center items-center rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-[#050608]"
                 >
                   Stake Panel
                 </Link>
+                <a
+                  href="https://t.me/oglibe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex items-center justify-center rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white"
+                >
+                  Telegram
+                </a>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Container>
-    </motion.header>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
 
 export function SoulAIFooter() {
   return (
-    <footer className="relative pt-20 pb-10 border-t border-border/60 mt-10" style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}>
+    <footer
+      className="relative z-10 pt-16 pb-10 border-t border-white/[0.08] bg-[#040507]/90 backdrop-blur-md mt-8"
+      style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}
+    >
       <Container>
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="size-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
-                <img src="/favicon.ico" alt="Logo" className="w-[130%] h-[130%] object-cover" />
+            <div className="flex items-center gap-2.5">
+              <div className="size-9 shrink-0 overflow-hidden rounded-xl bg-[#07080c] ring-1 ring-white/10 flex items-center justify-center">
+                <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-contain p-0.5" />
               </div>
-              <span className="font-display text-lg font-semibold">SoulAI</span>
+              <span className="font-mono text-lg font-bold">SoulAI</span>
             </div>
-            <p className="mt-4 text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Premium AI development studio building websites, automation and custom software for the next generation of
-              companies.
+            <p className="mt-3.5 text-sm text-muted-foreground max-w-sm leading-relaxed">
+              Stake AI predictors, automated larp suites, and custom software engineered for speed.
             </p>
-            <div className="mt-6 flex items-center gap-2">
-              {[Github, Linkedin, Instagram, MessageCircle, Youtube].map((I, i) => (
+            <div className="mt-5 flex items-center gap-2">
+              {[
+                { icon: Send, label: "Telegram", href: "https://t.me/oglibe", external: true },
+                { icon: Youtube, label: "YouTube", href: "https://youtube.com/@stakepredictorai", external: true },
+                { icon: Mail, label: "Email", href: "mailto:soulgenzai@gmail.com", external: false },
+              ].map((item) => (
                 <a
-                  key={i}
-                  href="#"
-                  aria-label="Social link"
-                  className="grid size-9 place-items-center rounded-xl border border-border bg-surface/50 text-muted-foreground hover:text-accent hover:border-accent/50 hover:shadow-[0_0_20px_var(--glow)] transition-all"
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  aria-label={item.label}
+                  title={item.label}
+                  className="grid size-9 place-items-center rounded-lg border border-white/10 bg-surface/80 text-muted-foreground hover:text-rose-300 hover:border-rose-500/40 hover:shadow-[0_0_20px_var(--glow)] transition-all"
                 >
-                  <I className="size-4" />
+                  <item.icon className="size-4" />
                 </a>
               ))}
             </div>
           </div>
 
-          {[
-            { h: "Company", l: ["Home", "About", "Contact"] },
-            { h: "Services", l: ["Stake Tools", "WebServices", "Custom"] },
-            { h: "Resources", l: ["Projects", "Stake Panel"] },
-          ].map((col) => (
-            <div key={col.h}>
-              <h4 className="text-sm font-semibold">{col.h}</h4>
-              <ul className="mt-4 space-y-2">
-                {col.l.map((i) => (
-                  <li key={i}>
-                    <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                      {i}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div>
+            <h4 className="text-sm font-semibold">Predictors</h4>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <Link to="/mines" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Mines Predictor
+                </Link>
+              </li>
+              <li>
+                <Link to="/crash" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Crash Predictor
+                </Link>
+              </li>
+              <li>
+                <Link to="/blackjack" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Blackjack Predictor
+                </Link>
+              </li>
+              <li>
+                <Link to="/moles" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Moles Predictor
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold">Plans</h4>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <Link to="/stake-tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Stake Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/web-services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  WebServices
+                </Link>
+              </li>
+              <li>
+                <Link to="/custom" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Custom
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold">Account</h4>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <Link to="/panel" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Stake Panel
+                </Link>
+              </li>
+              <li>
+                <Link to="/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Login / Register
+                </Link>
+              </li>
+              <li>
+                <a href="/#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Contact &amp; FAQ
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-
-
-        <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+        <div className="mt-10 pt-6 border-t border-white/[0.06] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} SoulAI. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            <a href="#" className="hover:text-foreground">
-              Privacy
+            <a href="https://t.me/oglibe" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              Telegram
             </a>
-            <a href="#" className="hover:text-foreground">
-              Terms
-            </a>
-            <a href="#" className="hover:text-foreground">
-              Cookies
+            <a href="mailto:soulgenzai@gmail.com" className="hover:text-foreground">
+              soulgenzai@gmail.com
             </a>
           </div>
         </div>
