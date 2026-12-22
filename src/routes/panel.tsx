@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
+import { buildSeoHead } from "@/lib/seo";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, RefreshCcw, Shield, Ticket, Crown, Activity, CalendarDays, Spade } from "lucide-react";
 import { SoulAIFooter, SoulAINavbar } from "@/components/soulai/SoulAIChrome";
@@ -33,10 +34,13 @@ function Container({ children, className = "" }: { children: React.ReactNode; cl
 
 export const Route = createFileRoute("/panel")({
   component: PanelPage,
-  head: () => ({
-    meta: [{ property: "og:url", content: "/panel" }],
-    links: [{ rel: "canonical", href: "/panel" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Stake Dashboard — SoulAI Panel",
+      description: "Manage your SoulAI subscription, extension tokens, support tickets, and launch Stake AI predictors.",
+      path: "/panel",
+      noIndex: true,
+    }),
 });
 
 function formatMaybeDate(v: unknown) {

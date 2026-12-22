@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SoulAICategoryPage, { type CategoryPlan } from "@/components/soulai/SoulAICategoryPage";
+import { buildSeoHead } from "@/lib/seo";
 
 const PLANS: CategoryPlan[] = [
   {
@@ -74,8 +75,12 @@ export const Route = createFileRoute("/web-services")({
       plans={PLANS}
     />
   ),
-  head: () => ({
-    meta: [{ property: "og:url", content: "/web-services" }],
-    links: [{ rel: "canonical", href: "/web-services" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Web Development, UI/UX & Technical SEO Services | SoulAI",
+      description:
+        "High-converting landing pages, React & Next.js web platforms, Core Web Vitals optimization, and technical SEO engineered by SoulAI.",
+      path: "/web-services",
+      keywords: "web development agency, technical seo services, react landing pages, ui ux design",
+    }),
 });

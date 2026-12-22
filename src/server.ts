@@ -3,6 +3,52 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
+const SITEMAP_PATHS = [
+  { path: "/", priority: "1.0", changefreq: "daily" },
+  { path: "/stake-tools", priority: "0.95", changefreq: "daily" },
+  { path: "/mines", priority: "0.9", changefreq: "weekly" },
+  { path: "/crash", priority: "0.9", changefreq: "weekly" },
+  { path: "/blackjack", priority: "0.9", changefreq: "weekly" },
+  { path: "/moles", priority: "0.9", changefreq: "weekly" },
+  { path: "/web-services", priority: "0.8", changefreq: "weekly" },
+  { path: "/custom", priority: "0.8", changefreq: "weekly" },
+];
+
+function maybeServeSeoFile(request: Request): Response | null {
+  const url = new URL(request.url);
+  if (url.pathname === "/robots.txt") {
+    const body = [
+      "User-agent: *",
+      "Allow: /",
+      "Disallow: /panel",
+      "Disallow: /login",
+      `Sitemap: ${url.origin}/sitemap.xml`,
+    ].join("\n");
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  }
+  if (url.pathname === "/sitemap.xml") {
+    const urls = SITEMAP_PATHS.map(
+      (entry) =>
+        `  <url>\n    <loc>${url.origin}${entry.path}</loc>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
+    ).join("\n");
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+    return new Response(xml, {
+      status: 200,
+      headers: {
+        "content-type": "application/xml; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  }
+  return null;
+}
+
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
@@ -46,6 +92,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const seoResponse = maybeServeSeoFile(request);
+    if (seoResponse) return seoResponse;
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

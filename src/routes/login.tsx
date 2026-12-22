@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { buildSeoHead } from "@/lib/seo";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Mail, ShieldCheck, Lock, Send, Sparkles } from "lucide-react";
 import { SoulAIFooter, SoulAINavbar } from "@/components/soulai/SoulAIChrome";
@@ -16,10 +17,13 @@ function Container({ children, className = "" }: { children: React.ReactNode; cl
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
-  head: () => ({
-    meta: [{ property: "og:url", content: "/login" }],
-    links: [{ rel: "canonical", href: "/login" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Login & Register — SoulAI Stake Panel",
+      description: "Sign in or register for SoulAI to manage active subscriptions and launch Stake AI predictors.",
+      path: "/login",
+      noIndex: true,
+    }),
 });
 
 type Step = "login" | "register" | "forgot" | "reset";

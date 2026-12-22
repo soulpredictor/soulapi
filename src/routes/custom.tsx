@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SoulAICategoryPage, { type CategoryPlan } from "@/components/soulai/SoulAICategoryPage";
+import { buildSeoHead } from "@/lib/seo";
 
 const PLANS: CategoryPlan[] = [
   {
@@ -82,8 +83,12 @@ export const Route = createFileRoute("/custom")({
       showHeroPricingArrow
     />
   ),
-  head: () => ({
-    meta: [{ property: "og:url", content: "/custom" }],
-    links: [{ rel: "canonical", href: "/custom" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Custom AI Automation, Discord Bots & Full-Stack Software | SoulAI",
+      description:
+        "Custom AI agents, moderation and economy Discord bots, internal dashboards, and full-stack software products built to order by SoulAI.",
+      path: "/custom",
+      keywords: "custom ai automation, discord bot development, custom software engineering, soulai custom builds",
+    }),
 });

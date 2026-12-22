@@ -13,6 +13,86 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import "../bones/registry";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import soulaiSantaFavicon from "../assets/soulai-logo-santa.png";
+import soulaiOgLogo from "../assets/soulai-santa-tree-logo.jpg";
+import { DEFAULT_KEYWORDS, SITE_NAME, SITE_URL } from "../lib/seo";
+
+const OG_IMAGE_URL = soulaiOgLogo.startsWith("http") ? soulaiOgLogo : `${SITE_URL}${soulaiOgLogo}`;
+
+const STRUCTURED_DATA_JSON = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: OG_IMAGE_URL,
+      email: "soulgenzai@gmail.com",
+      sameAs: ["https://t.me/oglibe", "https://t.me/iorpx", "https://youtube.com/@stakepredictorai"],
+    },
+    {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+      description:
+        "Stake AI predictors for Mines, Crash, Blackjack & Moles plus Mines Larp and Balance Larp suites.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "SoulAI Stake Predictor & Larp Suite",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web, Chrome Extension",
+      url: `${SITE_URL}/stake-tools`,
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.9",
+        reviewCount: "500",
+      },
+      offers: [
+        { "@type": "Offer", name: "Free Trial", price: "0", priceCurrency: "USD" },
+        { "@type": "Offer", name: "Diamond Plan (Monthly)", price: "12.99", priceCurrency: "EUR" },
+        { "@type": "Offer", name: "Obsidian Plan (Monthly)", price: "15.99", priceCurrency: "EUR" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What are the prices?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Weekly and monthly plans are available across Free, Diamond, and Obsidian tiers in EUR and INR, plus Mines Larp and Balance Larp suites.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How much accuracy does SoulAI have?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "SoulAI predictors achieve up to 98.7% accuracy on tested Stake Originals game modes.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where to do payment?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Payments are processed securely via Crypto (OxaPay) and INR through Telegram.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Are free trials available?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, free trial access is available on the Free tier and via Telegram at @soulpredictor_bot.",
+          },
+        },
+      ],
+    },
+  ],
+});
 
 function NotFoundComponent() {
   return (
@@ -80,40 +160,45 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#050608" },
-      { title: "SoulAI — Digital Solutions Built To Scale Businesses" },
+      { title: "SoulAI — Stake AI Predictor, Mines Larp & Balance Larp Suite" },
       {
         name: "description",
         content:
-          "SoulAI builds premium websites, AI automation, Stake tools, Discord bots, and custom software for ambitious teams.",
+          "SoulAI delivers real-time Stake AI predictors for Mines, Crash, Blackjack & Moles plus Mines Larp and Balance Larp with instant panel sync, Crypto & INR checkout.",
       },
       {
         name: "keywords",
-        content:
-          "stake, predictor, shuffle, stake predictor, mines hack, stake hack, stake mines hack, soul predictor, soul stake predictor, stake soul, soul stake, soul tools, soul ai, soul stake ai, soul ai stake",
+        content: DEFAULT_KEYWORDS,
       },
-      { name: "author", content: "SoulAI" },
-      { property: "og:site_name", content: "SoulAI" },
-      { property: "og:title", content: "SoulAI — Premium AI Development Studio" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { name: "author", content: SITE_NAME },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:title", content: "SoulAI — Stake AI Predictor, Mines Larp & Balance Larp" },
       {
         property: "og:description",
         content:
-          "Websites, AI automation, custom software, Discord bots, and digital growth systems — engineered for scale.",
+          "Real-time Stake AI predictors for Mines, Crash, Blackjack & Moles, Mines Larp (Popper v4.0), and Balance Larp across Stake Originals & Slots.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/image.png" },
+      { property: "og:image", content: OG_IMAGE_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "SoulAI — Premium AI Development Studio" },
+      { name: "twitter:title", content: "SoulAI — Stake AI Predictor, Mines Larp & Balance Larp" },
       {
         name: "twitter:description",
         content:
-          "Premium websites, AI automation, and custom software built to scale.",
+          "One tool carries whole Stake — AI predictors, Mines Larp, Balance Larp, and custom software built to scale.",
       },
-      { name: "twitter:image", content: "/image.png" },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "apple-touch-icon", href: "/favicon.ico" },
+      { rel: "icon", href: soulaiSantaFavicon, type: "image/png" },
+      { rel: "shortcut icon", href: soulaiSantaFavicon, type: "image/png" },
+      { rel: "apple-touch-icon", href: soulaiSantaFavicon },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -133,6 +218,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="dark">
       <head>
         <HeadContent />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA_JSON }} />
       </head>
       <body>
         {children}

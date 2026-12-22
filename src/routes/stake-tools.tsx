@@ -7,6 +7,7 @@ import LarpPreviewSection, {
 } from "@/components/soulai/LarpPreviewSection";
 import SoulAICategoryPage, { type CategoryPlan, type CategoryPlanGroup } from "@/components/soulai/SoulAICategoryPage";
 import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
+import { buildSeoHead } from "@/lib/seo";
 
 const PREDICTOR_GAME_IMAGES = [
   { name: "Mines", image: STAKE_ORIGINALS_MEDIA.mines },
@@ -222,8 +223,12 @@ function StakeToolsPage() {
 
 export const Route = createFileRoute("/stake-tools")({
   component: StakeToolsPage,
-  head: () => ({
-    meta: [{ property: "og:url", content: "/stake-tools" }],
-    links: [{ rel: "canonical", href: "/stake-tools" }],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Stake Tools Pricing — Predictors, Mines Larp & Balance Larp | SoulAI",
+      description:
+        "Compare Free, Diamond, and Obsidian Stake predictor plans alongside Mines Larp (Popper Larps v4.0) and Balance Larp for Stake Originals and Slots in EUR & INR.",
+      path: "/stake-tools",
+      keywords: "stake predictor pricing, mines larp, balance larp, stake predictor inr, soul predictor diamond obsidian",
+    }),
 });
