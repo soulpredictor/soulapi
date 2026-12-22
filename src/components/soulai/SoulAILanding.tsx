@@ -244,7 +244,7 @@ function StakeGamesMarquee() {
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
           <div className="rounded-xl bg-[#050608]/80 px-5 py-2.5 backdrop-blur-md border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.85)]">
             <h2 className="font-display text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-              Predict &amp; play any Stake games
+              Predict or Larp any Stake game
             </h2>
           </div>
         </div>
