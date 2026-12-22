@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { Mail, Menu, Send, User, X, Youtube } from "lucide-react";
-import soulaiSantaLogo from "@/assets/soulai-logo-santa.png";
+import soulaiSantaLogo from "@/assets/soulai-santa-tree-logo.jpg";
 
 function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>;
@@ -58,8 +58,8 @@ function NavLinks({ mode, onNavigate }: { mode: NavMode; onNavigate?: () => void
 function BrandMark() {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="size-8 shrink-0 overflow-hidden rounded-lg bg-[#07080c] ring-1 ring-white/15 flex items-center justify-center">
-        <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-contain p-0.5" />
+      <div className="size-8 shrink-0 overflow-hidden rounded-lg bg-[#050608] ring-1 ring-rose-500/30 flex items-center justify-center">
+        <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-cover" />
       </div>
       <span className="font-mono text-base font-bold tracking-tight text-white">SoulAI</span>
     </div>
@@ -98,10 +98,12 @@ export function SoulAINavbar({ mode = "page" }: { mode?: NavMode }) {
         </Container>
       </div>
 
-      {/* Full-width crisp obsidian navbar (matches reference #2) */}
+      {/* Full-width translucent frosted header bar matching top Xmas Sale backdrop */}
       <div
-        className={`border-b border-white/[0.08] transition-colors duration-300 ${
-          scrolled ? "bg-[#050608]/95 backdrop-blur-2xl" : "bg-[#050608]/80 backdrop-blur-xl"
+        className={`border-b border-rose-500/20 transition-colors duration-300 ${
+          scrolled
+            ? "bg-gradient-to-r from-[#050608]/90 via-rose-950/40 to-[#050608]/90 backdrop-blur-2xl"
+            : "bg-gradient-to-r from-[#050608]/80 via-rose-950/35 to-[#050608]/80 backdrop-blur-md"
         }`}
       >
         <Container className="flex h-14 items-center justify-between gap-4">
@@ -218,8 +220,8 @@ export function SoulAIFooter() {
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="size-9 shrink-0 overflow-hidden rounded-xl bg-[#07080c] ring-1 ring-white/10 flex items-center justify-center">
-                <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-contain p-0.5" />
+              <div className="size-9 shrink-0 overflow-hidden rounded-lg bg-[#050608] ring-1 ring-rose-500/30 flex items-center justify-center">
+                <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-cover" />
               </div>
               <span className="font-mono text-lg font-bold">SoulAI</span>
             </div>

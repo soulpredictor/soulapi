@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight, RefreshCcw, Shield, Ticket, Crown, Activity, 
 import { SoulAIFooter, SoulAINavbar } from "@/components/soulai/SoulAIChrome";
 import { WinterBackdrop } from "@/components/soulai/WinterTheme";
 import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
-import soulaiSantaLogo from "@/assets/soulai-logo-santa.png";
+import soulaiSantaLogo from "@/assets/soulai-santa-tree-logo.jpg";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "boneyard-js/react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -275,8 +275,8 @@ function PanelPage() {
                 className="rounded-xl border border-white/10 bg-[#090b10]/90 backdrop-blur-2xl p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] relative overflow-hidden flex flex-col justify-between gap-5"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                  <div className="relative shrink-0 size-16 sm:size-20 rounded-xl border border-white/12 bg-[#050608] flex items-center justify-center overflow-hidden p-1.5 shadow-[0_0_20px_rgba(225,29,72,0.18)]">
-                    <img src={soulaiSantaLogo} alt="SoulAI Avatar" className="w-full h-full object-contain" />
+                  <div className="relative shrink-0 size-16 sm:size-20 rounded-xl border border-rose-500/30 bg-[#050608] flex items-center justify-center overflow-hidden shadow-[0_0_20px_rgba(225,29,72,0.18)]">
+                    <img src={soulaiSantaLogo} alt="SoulAI Avatar" className="w-full h-full object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">

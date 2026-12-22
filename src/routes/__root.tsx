@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import "../bones/registry";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import soulaiSantaFavicon from "../assets/soulai-logo-santa.png";
 import soulaiOgLogo from "../assets/soulai-santa-tree-logo.jpg";
 import { DEFAULT_KEYWORDS, SITE_NAME, SITE_URL } from "../lib/seo";
 
@@ -196,9 +195,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: soulaiSantaFavicon, type: "image/png" },
-      { rel: "shortcut icon", href: soulaiSantaFavicon, type: "image/png" },
-      { rel: "apple-touch-icon", href: soulaiSantaFavicon },
+      { rel: "icon", href: soulaiOgLogo, type: "image/jpeg" },
+      { rel: "shortcut icon", href: soulaiOgLogo, type: "image/jpeg" },
+      { rel: "apple-touch-icon", href: soulaiOgLogo },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

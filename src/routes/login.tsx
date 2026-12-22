@@ -6,7 +6,7 @@ import { ArrowRight, Mail, ShieldCheck, Lock, Send, Sparkles } from "lucide-reac
 import { SoulAIFooter, SoulAINavbar } from "@/components/soulai/SoulAIChrome";
 import { WinterBackdrop } from "@/components/soulai/WinterTheme";
 import { STAKE_ORIGINALS_MEDIA } from "@/components/soulai/stakeGames";
-import soulaiSantaLogo from "@/assets/soulai-logo-santa.png";
+import soulaiSantaLogo from "@/assets/soulai-santa-tree-logo.jpg";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { cn } from "@/lib/utils";
 import { getStoredSession, setStoredSession, loginWithPassword, registerWithPassword, requestPasswordReset, resetPassword } from "@/lib/soulpredictor";
@@ -137,8 +137,8 @@ function LoginPage() {
               className="hidden lg:flex flex-col gap-6"
             >
               <div className="flex items-center gap-3">
-                <div className="size-12 overflow-hidden rounded-xl border border-white/15 bg-[#07080c] p-1 shadow-[0_0_24px_rgba(225,29,72,0.22)]">
-                  <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-contain" />
+                <div className="size-12 overflow-hidden rounded-xl border border-rose-500/30 bg-[#050608] shadow-[0_0_24px_rgba(225,29,72,0.22)]">
+                  <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-cover" />
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-rose-200">
                   <Sparkles className="size-3.5 text-rose-300" />
@@ -208,8 +208,8 @@ function LoginPage() {
             {/* Right Auth Card */}
             <div className="w-full max-w-md mx-auto lg:max-w-none">
               <div className="lg:hidden mb-5 flex items-center gap-3">
-                <div className="size-10 overflow-hidden rounded-xl border border-white/12 bg-[#07080c] p-1">
-                  <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-contain" />
+                <div className="size-10 overflow-hidden rounded-lg border border-rose-500/30 bg-[#050608]">
+                  <img src={soulaiSantaLogo} alt="SoulAI Logo" className="h-full w-full object-cover" />
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-rose-200">
                   User Panel • Xmas Sale Live
